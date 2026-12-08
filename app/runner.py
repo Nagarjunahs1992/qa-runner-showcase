@@ -78,7 +78,7 @@ def _execute(run_id: str) -> None:
             env = {**os.environ, "ENV_FILE": env_file, "ENV_NAME": meta["env"], "RUN_BY": meta["run_by"]}
             cmd = [settings.PYTHON, "-m", "pytest", *meta["tests"], "-p", "no:cacheprovider",
                    f"--html={run_dir / 'report.html'}", "--self-contained-html",
-                   f"--junitxml={run_dir / 'junit.xml'}", f"--output={run_dir / 'artifacts'}"]
+                   f"--junitxml={run_dir / 'junit.xml'}"
             with open(run_dir / "output.log", "w") as log:
                 log.write(f"$ pytest {len(meta['tests'])} selected test(s) · env={meta['env']} · run by {meta['run_by']}\n\n")
                 log.flush()
