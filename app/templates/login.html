@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<form class="card login" method="post" action="/login">
+  <h1>▶ QA Runner</h1><p class="muted">Run the automation suite on any environment.</p>
+  {% if error %}<p class="err" data-testid="login-error">{{ error }}</p>{% endif %}
+  <label>Username<input name="username" autocomplete="username" data-testid="username"></label>
+  <label>Password<input name="password" type="password" autocomplete="current-password" data-testid="password"></label>
+  <button class="pri" data-testid="login">Sign in</button>
+</form>
+{% endblock %}

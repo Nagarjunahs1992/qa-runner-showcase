@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA Runner{% block title %}{% endblock %}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+{% if user %}
+<header class="top"><a href="/" class="brand">▶ QA Runner</a>
+  <nav><a href="/">Run tests</a>{% if user.role == 'admin' %}<a href="/admin" data-testid="nav-admin">Environments</a>{% endif %}</nav>
+  <span class="who" data-testid="who">{{ user.username }} · {{ user.role }}</span><a href="/logout">Log out</a></header>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+<script src="/static/app.js"></script>
+{% block script %}{% endblock %}
+</body></html>

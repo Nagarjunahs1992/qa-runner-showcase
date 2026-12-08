@@ -1,0 +1,20 @@
+{
+  "_note": "Demo accounts: admin / Admin@1234, qa-lead / Lead@1234, tester / Tester@1234. Change them with scripts/create_user.py.",
+  "users": [
+    {
+      "username": "admin",
+      "role": "admin",
+      "password_hash": "pbkdf2$4b9db507828d6f70c48a26ba11f31435$076b0034497d0bfb4105cd751ffdbf3452365ff0aedc537a29e565d6d3da4ad8"
+    },
+    {
+      "username": "qa-lead",
+      "role": "admin",
+      "password_hash": "pbkdf2$8c36b991e2e9dda78cf7551d17910b6c$c23e70f821486acd529c8866bce104586940c57dcccfbf4784be1e23efcf9d4a"
+    },
+    {
+      "username": "tester",
+      "role": "tester",
+      "password_hash": "pbkdf2$0186670e5c05876e26efb57eaf303161$615a5947c5d0ac17895144144cf5f73cbe518db5c4dc2ee52d9eecced174bb93"
+    }
+  ]
+}

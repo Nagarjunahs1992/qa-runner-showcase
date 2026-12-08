@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block body %}
+<div class="grid">
+  <section class="card">
+    <h2>New run <span class="muted small">suite: {{ suite }}</span></h2>
+    <div class="form-row">
+      <label>Environment<select id="env" data-testid="env"></select></label>
+      <label><span>Run by <span class="req">*</span></span><input id="runBy" placeholder="Your name" autocomplete="off" data-testid="run-by"></label>
+    </div>
+    <p class="muted small" id="envKeys"></p>
+    <div class="toolbar">
+      <input id="filter" placeholder="Filter tests…" data-testid="filter">
+      <button id="selAll" class="ghost">Select all</button><button id="selNone" class="ghost">Clear</button>
+      <button id="refresh" class="ghost" title="Re-scan the test suite">↻ Rescan</button>
+    </div>
+    <div id="tree" class="tree" data-testid="tree"><p class="muted">Loading tests…</p></div>
+    <div class="runbar"><span id="selCount" data-testid="selected-count">0 selected</span>
+      <span class="err" id="runErr" data-testid="run-error"></span>
+      <button class="pri" id="runBtn" data-testid="run">▶ Run selected</button></div>
+  </section>
+
+  <aside>
+    <section class="card">
+      <h2>Code changes <button id="fetch" class="ghost small">Check for updates</button></h2>
+      <div id="git" data-testid="git"><p class="muted">…</p></div>
+    </section>
+    <section class="card">
+      <h2>Recent runs</h2>
+      <table class="runs"><thead><tr><th>When</th><th>Env</th><th>Run by</th><th>Result</th></tr></thead>
+      <tbody id="runs" data-testid="runs"></tbody></table>
+    </section>
+    <section class="card">
+      <h2>CI/CD reports</h2>
+      <ul id="ci" class="ci" data-testid="ci-reports"></ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}
+{% block script %}<script>window.IS_ADMIN = {{ 'true' if user.role == 'admin' else 'false' }}; initHome();</script>{% endblock %}

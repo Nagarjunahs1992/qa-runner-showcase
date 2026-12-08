@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %} · Environments{% endblock %}{% block body %}
+<div class="grid">
+  <section class="card">
+    <h2>Environment files <span class="muted small">encrypted at rest</span></h2>
+    <ul id="envList" class="envlist" data-testid="env-list"></ul>
+    <h3>Upload .env file</h3>
+    <form id="upload" class="form-row">
+      <input type="file" name="file" accept=".env,.txt" required data-testid="env-file">
+      <input name="name" placeholder="name (optional)" data-testid="env-name-upload">
+      <button class="ghost">Upload</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Edit <input id="envName" placeholder="new-env-name" class="inline" data-testid="env-name"></h2>
+    <textarea id="envContent" rows="16" class="mono" placeholder="BASE_URL=...&#10;ADMIN_EMAIL=..." data-testid="env-content"></textarea>
+    <div class="toolbar"><button class="pri" id="saveEnv" data-testid="save-env">Save (encrypt)</button>
+      <button class="ghost danger" id="delEnv">Delete</button><span id="envMsg" class="muted"></span></div>
+  </section>
+</div>
+{% endblock %}
+{% block script %}<script>initAdmin();</script>{% endblock %}

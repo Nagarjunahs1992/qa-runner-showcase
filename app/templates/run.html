@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %} · Run{% endblock %}{% block body %}
+<section class="card">
+  <a href="/" class="muted small">← back</a>
+  <h2>Run <span class="mono" id="rid">{{ run_id }}</span> <span id="status" class="badge" data-testid="run-status">…</span></h2>
+  <div id="meta" class="meta"></div>
+  <div id="counts" class="counts"></div>
+  <div id="changes"></div>
+  <div class="toolbar"><a id="reportLink" class="pri btn hidden" target="_blank" data-testid="report-link">Open HTML report ↗</a></div>
+  <h3>Console</h3><pre id="log" class="log" data-testid="log"></pre>
+</section>
+{% endblock %}
+{% block script %}<script>initRun("{{ run_id }}");</script>{% endblock %}
